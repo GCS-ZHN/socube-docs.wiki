@@ -62,6 +62,17 @@ TypeError: cb.apply is not a function
   // fs.lstat = statFix(fs.lstat)
 ```
 
+2. gitbook-cli初始化卡在`Installing GitBook 3.2.3`
+```
+Installing GitBook 3.2.3
+(node:27028) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added to [Socket]. Use emitter.setMaxListeners() to increase limit
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27028) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added to [Socket]. Use emitter.setMaxListeners() to increase limit
+(node:27028) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added to [Socket]. Use emitter.setMaxListeners() to increase limit
+(node:27028) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 error listeners added to [Socket]. Use emitter.setMaxListeners() to increase limit
+```
+解决办法：等着吧，国内就是慢，安装完就好了，至于上面的Warning，不用管。
+
 
 
 
