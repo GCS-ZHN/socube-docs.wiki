@@ -35,14 +35,32 @@ git clone git@github.com:OWNER/socube-docs
 |zh|繁体中文|
 |zh-tw|台湾繁体中文|
 
-6. git提交（commit）修改，并推送到你的fork仓库，再去github web页面发起Pull requests（PR）合并到本仓库
+6. `gitbook serve`启动本地gitbook服务，查看是否正常生成文档。
+7. git提交（commit）修改，并推送到你的fork仓库，再去github web页面发起Pull requests（PR）合并到本仓库
 ```powershell
 git add .
 git commit -m "提交信息的描述"
 git push # push到origin远程仓库，也就是clone的仓库
 
 ```
-7. 审核人员审核通过，拉取合并内容，docs页面自动更新。
+8. 审核人员审核通过，拉取合并内容，docs页面自动更新。
+
+## 问题解决
+1. gitbook init/build/serve时遇到下列报错`cb.apply is not a function`。
+```C:\Users\zhang\AppData\Roaming\npm\node_modules\gitbook-cli\node_modules\npm\node_modules\graceful-fs\polyfills.js:287
+      if (cb) cb.apply(this, arguments)
+                 ^
+
+TypeError: cb.apply is not a function
+    at C:\Users\zhang\AppData\Roaming\npm\node_modules\gitbook-cli\node_modules\npm\node_modules\graceful-fs\polyfills.js:287:18
+    at FSReqCallback.oncomplete (node:fs:199:5)
+```
+解决方法：用vscode编辑日志提示的polyfills.js文件的62-64行，将其注释掉
+```javascript
+  // fs.stat = statFix(fs.stat)
+  // fs.fstat = statFix(fs.fstat)
+  // fs.lstat = statFix(fs.lstat)
+```
 
 
 
